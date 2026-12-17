@@ -4,7 +4,7 @@ import torch.nn.functional as F
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 class SCCNNLayer(nn.Module):
-    def __init__(self, out_plane, alpha_f=0.5, alpha_e=0.7, v_e=1.0, T=6):
+    def __init__(self, out_plane, alpha_f=0.9, alpha_e=0.3, v_e=50.0, T=6):
         super(SCCNNLayer, self).__init__()
         self.alpha_f = alpha_f
         self.alpha_e = alpha_e
