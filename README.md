@@ -51,4 +51,4 @@ For cross-platform output comparisons, use identical paired input tensors and co
 
 [trainIR.py](gpu/trainIR.py) uses CUDA, Adam, an initial learning rate of 0.001, cosine annealing, 30 epochs and seed 2023. [Color.py](gpu/loader/Color.py) defaults to batches of four 128 × 128 pairs. Edit the actual `ir_path` and `vis_path` assignments for training and evaluation. Verify pair ordering and keep training and test data disjoint. Set the checkpoint output directory in `trainIR.py`.
 
-Training also requires torchvision, Pillow, Kornia, tqdm, TensorBoard and wandb. The training script imports a local `logger.py` providing `save_checkpoint(model, epoch, batch_idx, args)`. This helper is missing from the current training folder. It is not needed for pretrained inference.
+Training also requires torchvision, Pillow, Kornia, tqdm, TensorBoard and wandb. The training script imports [gpu/logger.py](gpu/logger.py) providing `save_checkpoint(model, epoch, batch_idx, args)`. It saves the model state dictionary in the configured checkpoint directory. It is not needed for pretrained inference.
